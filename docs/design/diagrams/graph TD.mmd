@@ -1,0 +1,37 @@
+graph TD
+    Client([Client]) -->|POST /api/v1/ingest/csv| API[FastAPI Routes]
+    
+    subgraph Application [CSV RAG Application]
+        API -->|Initialize & Inject| Orch[CsvOrchestrator]
+        
+        Orch -->|1. Parse CSV| Parser[CsvParsingAgent]
+        Parser -.->|Yields CsvRecord| Orch
+        
+        subgraph Enrichment Loop [Per Row Processing]
+            Orch -->|2. Extract Entities| Tagger[TaggingAgent]
+            Orch -->|3. Generate Embeddings| Embedder[EmbeddingAgent]
+            Orch -->|4. Format Document| Formatter[Document Formatter]
+        end
+        
+        Formatter -->|Add to Batch| Batch{Batch Size >= 100?}
+        Batch -->|Yes| Indexer[IndexingAgent]
+        Batch -->|No| Orch
+    end
+    
+    subgraph External Services [Azure Services]
+        Tagger <-->|Prompt/Response| SLM[Azure OpenAI - SLM]
+        Embedder <-->|Text/Vector| AOAI[Azure OpenAI - Embeddings]
+        Indexer -->|Push Batch| Search[(Azure AI Search)]
+    end
+    
+    Indexer -.->|Success| Orch
+    Orch -.->|Total Indexed| API
+    API -.->|200 OK JSON| Client
+
+    %% Styling
+    classDef default fill:#f9f9f9,stroke:#333,stroke-width:1px;
+    classDef azure fill:#0078D4,color:white,stroke:#005A9E,stroke-width:2px;
+    classDef agent fill:#D4E6F1,stroke:#2980B9,stroke-width:2px;
+    
+    class SLM,AOAI,Search azure;
+    class Parser,Tagger,Embedder,Indexer agent;

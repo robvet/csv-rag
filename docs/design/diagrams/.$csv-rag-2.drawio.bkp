@@ -1,0 +1,328 @@
+<mxfile host="Electron" agent="draw.io" version="29.0.3">
+  <diagram id="csv-rag-v2" name="CSV-RAG Architecture">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1300" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ============ TITLE ============ -->
+        <mxCell id="title" value="&lt;font style=&quot;font-size:22px;&quot;&gt;&lt;b&gt;CSV-RAG Application Architecture&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px;color:#666;&quot;&gt;Orchestrator-Agent Pattern &amp;nbsp;|&amp;nbsp; FastAPI + Azure AI&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="530" y="15" width="480" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ============ LAYER 1: CLIENTS ============ -->
+        <mxCell id="swim_client" value="&lt;b&gt;CLIENT LAYER&lt;/b&gt;" style="swimlane;startSize=28;fillColor=#E8F5E9;strokeColor=#43A047;rounded=1;arcSize=6;fontSize=12;fontStyle=1;fontColor=#2E7D32;swimlaneLine=1;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="85" width="1720" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="streamlit" value="&lt;b&gt;🖥️ Streamlit UI&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;frontend/app.py&lt;br&gt;Search &amp; Ingestion Screens&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#43A047;fontSize=11;shadow=1;arcSize=12;" parent="swim_client" vertex="1">
+          <mxGeometry x="40" y="38" width="195" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="http_client" value="&lt;b&gt;🌐 HTTP Client&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;curl / Postman / REST&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#43A047;fontSize=11;shadow=1;arcSize=12;" parent="swim_client" vertex="1">
+          <mxGeometry x="280" y="38" width="180" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="local_csv" value="&lt;b&gt;📁 Local CSV Drop&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;data/ingest/ folder&lt;br&gt;+ curl trigger&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#43A047;fontSize=11;shadow=1;arcSize=12;" parent="swim_client" vertex="1">
+          <mxGeometry x="505" y="38" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- ============ LAYER 2: API ============ -->
+        <mxCell id="swim_api" value="&lt;b&gt;API LAYER&lt;/b&gt;" style="swimlane;startSize=28;fillColor=#E3F2FD;strokeColor=#1E88E5;rounded=1;arcSize=6;fontSize=12;fontStyle=1;fontColor=#1565C0;swimlaneLine=1;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="220" width="1720" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="main_py" value="&lt;b&gt;⚡ main.py&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;FastAPI Bootstrap&lt;br&gt;Startup Blob Scan&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1E88E5;fontSize=11;shadow=1;arcSize=12;" parent="swim_api" vertex="1">
+          <mxGeometry x="40" y="40" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="routes" value="&lt;b&gt;🛤️ routes.py&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;POST /ingest/csv&lt;br&gt;POST /ingest/local&lt;br&gt;POST /ingest&lt;br&gt;POST /search&lt;br&gt;GET /health&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#1E88E5;fontSize=10;shadow=1;arcSize=12;" parent="swim_api" vertex="1">
+          <mxGeometry x="260" y="35" width="165" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="config" value="&lt;b&gt;⚙️ config.py&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;Pydantic Settings&lt;br&gt;Azure / OpenAI / Search&lt;br&gt;LocalIngestSettings&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=10;shadow=1;arcSize=12;" parent="swim_api" vertex="1">
+          <mxGeometry x="480" y="40" width="175" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="models_box" value="&lt;b&gt;📦 Models&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;CsvRecord, Document&lt;br&gt;Chunk, PipelineRun&lt;br&gt;QueryRun, SearchResult&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=10;shadow=1;arcSize=12;" parent="swim_api" vertex="1">
+          <mxGeometry x="710" y="40" width="175" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="interfaces" value="&lt;b&gt;🔌 Interfaces&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;IEmbeddingService&lt;br&gt;ISearchIndex&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=10;shadow=1;arcSize=12;" parent="swim_api" vertex="1">
+          <mxGeometry x="940" y="45" width="155" height="60" as="geometry" />
+        </mxCell>
+        <!-- main -> routes edge -->
+        <mxCell id="e_main_routes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1E88E5;strokeWidth=1;" parent="swim_api" source="main_py" target="routes" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ LAYER 3: ORCHESTRATION ============ -->
+        <mxCell id="swim_orch" value="&lt;b&gt;ORCHESTRATION LAYER&lt;/b&gt;" style="swimlane;startSize=28;fillColor=#F3E5F5;strokeColor=#8E24AA;rounded=1;arcSize=6;fontSize=12;fontStyle=1;fontColor=#6A1B9A;swimlaneLine=1;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="380" width="1720" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="csv_orch" value="&lt;b&gt;🔄 CsvOrchestrator&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;CSV Ingestion Pipeline&lt;br&gt;&lt;b&gt;Parse → Tag → Embed → Batch Index&lt;/b&gt;&lt;br&gt;Batch size: 100&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CE93D8;strokeColor=#8E24AA;fontSize=11;shadow=1;arcSize=12;fontColor=#FFFFFF;" parent="swim_orch" vertex="1">
+          <mxGeometry x="40" y="38" width="300" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="doc_orch" value="&lt;b&gt;📄 OrchestrationAgent&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#eee&quot; style=&quot;font-size:10px;&quot;&gt;Document Pipeline&lt;br&gt;Ingest → Tag → Embed → Index&lt;br&gt;(Success/Fail Lifecycle)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CE93D8;strokeColor=#8E24AA;fontSize=11;shadow=1;arcSize=12;fontColor=#FFFFFF;" parent="swim_orch" vertex="1">
+          <mxGeometry x="390" y="38" width="290" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="rag_flow" value="&lt;b&gt;🔍 RAG Query Flow&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#eee&quot; style=&quot;font-size:10px;&quot;&gt;(frontend/app.py)&lt;br&gt;&lt;b&gt;Intent → Search → Completion&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CE93D8;strokeColor=#8E24AA;fontSize=11;shadow=1;arcSize=12;fontColor=#FFFFFF;" parent="swim_orch" vertex="1">
+          <mxGeometry x="730" y="38" width="260" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- ============ LAYER 4: AGENTS ============ -->
+        <mxCell id="swim_agents" value="&lt;b&gt;AGENT LAYER&lt;/b&gt;  &amp;nbsp;(Specialized Workers)" style="swimlane;startSize=28;fillColor=#FFF3E0;strokeColor=#EF6C00;rounded=1;arcSize=6;fontSize=12;fontStyle=1;fontColor=#E65100;swimlaneLine=1;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="530" width="1720" height="250" as="geometry" />
+        </mxCell>
+
+        <!-- Row 1: Ingestion Agents (coral/red tones) -->
+        <mxCell id="ingest_agent" value="&lt;b&gt;☁️ IngestAgent&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;Blob Discovery&lt;br&gt;Load / Upload&lt;br&gt;Move Processed/Failed&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#E53935;fontSize=10;shadow=1;arcSize=10;" parent="swim_agents" vertex="1">
+          <mxGeometry x="40" y="40" width="175" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="csv_agent" value="&lt;b&gt;📊 CsvParsingAgent&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;CSV → CsvRecord&lt;br&gt;Column Selection&lt;br&gt;Yields per Row&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#E53935;fontSize=10;shadow=1;arcSize=10;" parent="swim_agents" vertex="1">
+          <mxGeometry x="240" y="40" width="175" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="tagging_agent" value="&lt;b&gt;🏷️ TaggingAgent&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;Entity Extraction&lt;br&gt;SLM (GPT-4o-mini)&lt;br&gt;Returns Tags List&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#E53935;fontSize=10;shadow=1;arcSize=10;" parent="swim_agents" vertex="1">
+          <mxGeometry x="440" y="40" width="175" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="embedding_agent" value="&lt;b&gt;🧮 EmbeddingAgent&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;Text → Vector&lt;br&gt;text-embedding-3-small&lt;br&gt;Batch &amp; Single Mode&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#E53935;fontSize=10;shadow=1;arcSize=10;" parent="swim_agents" vertex="1">
+          <mxGeometry x="640" y="40" width="180" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="indexing_agent" value="&lt;b&gt;📇 IndexingAgent&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;Schema Guard&lt;br&gt;Batch Upload&lt;br&gt;Idempotent Init&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#E53935;fontSize=10;shadow=1;arcSize=10;" parent="swim_agents" vertex="1">
+          <mxGeometry x="845" y="40" width="175" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Row 2: RAG Query Agents (teal/cyan tones) -->
+        <mxCell id="intent_agent" value="&lt;b&gt;🎯 IntentRecognitionAgent&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;Prompt Cleanser&lt;br&gt;Query Refinement (SLM)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B2EBF2;strokeColor=#00838F;fontSize=10;shadow=1;arcSize=10;" parent="swim_agents" vertex="1">
+          <mxGeometry x="40" y="150" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="search_agent" value="&lt;b&gt;🔎 SearchAgent&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;Hybrid Search&lt;br&gt;Vector + BM25 Keyword&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B2EBF2;strokeColor=#00838F;fontSize=10;shadow=1;arcSize=10;" parent="swim_agents" vertex="1">
+          <mxGeometry x="270" y="150" width="195" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="completion_agent" value="&lt;b&gt;💬 CompletionAgent&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:10px;&quot;&gt;RAG Synthesis (Frontier LLM)&lt;br&gt;Grounded + Parametric&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B2EBF2;strokeColor=#00838F;fontSize=10;shadow=1;arcSize=10;" parent="swim_agents" vertex="1">
+          <mxGeometry x="495" y="150" width="210" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ============ LAYER 5: AZURE SERVICES ============ -->
+        <mxCell id="swim_azure" value="&lt;b&gt;AZURE SERVICES&lt;/b&gt;  &amp;nbsp;(External)" style="swimlane;startSize=28;fillColor=#1565C0;strokeColor=#0D47A1;rounded=1;arcSize=6;fontSize=12;fontStyle=1;fontColor=#FFFFFF;swimlaneLine=1;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="810" width="1720" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="az_blob" value="&lt;font color=&quot;#FFFFFF&quot;&gt;&lt;b&gt;Azure Blob&lt;br&gt;Storage&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;ingest / indexed / failed&lt;/font&gt;&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#1976D2;strokeColor=#FFFFFF;fontSize=11;shadow=1;" parent="swim_azure" vertex="1">
+          <mxGeometry x="55" y="40" width="165" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="az_openai_embed" value="&lt;font color=&quot;#FFFFFF&quot;&gt;&lt;b&gt;Azure OpenAI&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;Embedding Model&lt;br&gt;&lt;i&gt;text-embedding-3-small&lt;/i&gt;&lt;/font&gt;&lt;/font&gt;" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#1976D2;strokeColor=#FFFFFF;fontSize=11;shadow=1;" parent="swim_azure" vertex="1">
+          <mxGeometry x="315" y="45" width="210" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="az_openai_slm" value="&lt;font color=&quot;#FFFFFF&quot;&gt;&lt;b&gt;Azure OpenAI&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;SLM (GPT-4o-mini)&lt;br&gt;&lt;i&gt;Tagging &amp; Intent&lt;/i&gt;&lt;/font&gt;&lt;/font&gt;" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#1976D2;strokeColor=#FFFFFF;fontSize=11;shadow=1;" parent="swim_azure" vertex="1">
+          <mxGeometry x="615" y="45" width="210" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="az_openai_llm" value="&lt;font color=&quot;#FFFFFF&quot;&gt;&lt;b&gt;Azure OpenAI&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;Frontier LLM&lt;br&gt;&lt;i&gt;Completion / Synthesis&lt;/i&gt;&lt;/font&gt;&lt;/font&gt;" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#1976D2;strokeColor=#FFFFFF;fontSize=11;shadow=1;" parent="swim_azure" vertex="1">
+          <mxGeometry x="915" y="45" width="210" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="az_search" value="&lt;font color=&quot;#FFFFFF&quot;&gt;&lt;b&gt;Azure AI Search&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;Vector + Keyword Index&lt;br&gt;&lt;i&gt;Hybrid Search&lt;/i&gt;&lt;/font&gt;&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#1976D2;strokeColor=#FFFFFF;fontSize=11;shadow=1;" parent="swim_azure" vertex="1">
+          <mxGeometry x="1220" y="40" width="180" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="az_identity" value="&lt;font color=&quot;#FFFFFF&quot;&gt;&lt;b&gt;🔐 Managed&lt;br&gt;Identity&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;DefaultAzureCredential&lt;/font&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0D47A1;strokeColor=#FFFFFF;fontSize=10;shadow=1;arcSize=10;" parent="swim_azure" vertex="1">
+          <mxGeometry x="1490" y="50" width="160" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ============ LOCAL DATA FLOW ============ -->
+        <mxCell id="local_data" value="&lt;b&gt;📂 data/&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; style=&quot;font-size:9px;&quot;&gt;ingest/&lt;br&gt;processed/&lt;br&gt;failed/&lt;/font&gt;" style="shape=folder;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;fontSize=10;shadow=1;tabWidth=40;tabHeight=16;tabPosition=left;" parent="1" vertex="1">
+          <mxGeometry x="1480" y="220" width="120" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ============ EDGES: Client → API ============ -->
+        <mxCell id="e_st_routes" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#43A047;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="streamlit" target="routes" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_http_routes" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#43A047;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="http_client" target="routes" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_local_routes" value="&lt;font style=&quot;font-size:9px;&quot; color=&quot;#43A047&quot;&gt;POST /ingest/local&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#43A047;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="local_csv" target="routes" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ EDGES: API → Orchestration ============ -->
+        <mxCell id="e_routes_csvorch" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#8E24AA;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="routes" target="csv_orch" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_main_docorch" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#8E24AA;strokeWidth=2;endArrow=blockThin;endFill=1;dashed=1;" parent="1" source="main_py" target="doc_orch" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_st_rag" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#8E24AA;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="streamlit" target="rag_flow" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="372" />
+              <mxPoint x="900" y="372" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ============ EDGES: Orchestration → Agents (Ingestion flow - warm red) ============ -->
+        <mxCell id="e_csvo_csv" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#E53935;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="csv_orch" target="csv_agent" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_csvo_tag" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#E53935;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="csv_orch" target="tagging_agent" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_csvo_embed" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#E53935;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="csv_orch" target="embedding_agent" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_csvo_index" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#E53935;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="csv_orch" target="indexing_agent" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Doc Orch → Agents (dashed) -->
+        <mxCell id="e_doco_ingest" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#E53935;strokeWidth=1;dashed=1;endArrow=blockThin;endFill=1;" parent="1" source="doc_orch" target="ingest_agent" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_doco_tag" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#E53935;strokeWidth=1;dashed=1;endArrow=blockThin;endFill=1;" parent="1" source="doc_orch" target="tagging_agent" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_doco_embed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#E53935;strokeWidth=1;dashed=1;endArrow=blockThin;endFill=1;" parent="1" source="doc_orch" target="embedding_agent" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ EDGES: Orchestration → Agents (RAG flow - teal) ============ -->
+        <mxCell id="e_rag_intent" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#00838F;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="rag_flow" target="intent_agent" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="180" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rag_search" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#00838F;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="rag_flow" target="search_agent" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="408" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rag_completion" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#00838F;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="rag_flow" target="completion_agent" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- SearchAgent uses EmbeddingAgent -->
+        <mxCell id="e_searchagent_embed" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#00838F;strokeWidth=1;dashed=1;endArrow=blockThin;endFill=1;" parent="1" source="search_agent" target="embedding_agent" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ EDGES: Agents → Azure (blue) ============ -->
+        <mxCell id="e_ingest_blob" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1565C0;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="ingest_agent" target="az_blob" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_embed_aoai" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1565C0;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="embedding_agent" target="az_openai_embed" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tag_slm" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1565C0;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="tagging_agent" target="az_openai_slm" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_intent_slm" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1565C0;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="intent_agent" target="az_openai_slm" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_completion_llm" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1565C0;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="completion_agent" target="az_openai_llm" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_index_search" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1565C0;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="indexing_agent" target="az_search" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_searchagent_search" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1565C0;strokeWidth=2;endArrow=blockThin;endFill=1;" parent="1" source="search_agent" target="az_search" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- routes → local data folder -->
+        <mxCell id="e_routes_local" value="&lt;font style=&quot;font-size:9px;&quot; color=&quot;#43A047&quot;&gt;read / move&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#43A047;strokeWidth=2;endArrow=blockThin;endFill=1;dashed=1;" parent="1" source="routes" target="local_data" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ LEGEND ============ -->
+        <mxCell id="legend_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BDBDBD;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="90" width="580" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_title" value="&lt;b&gt;LEGEND&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;fontStyle=1;fontColor=#333;" parent="1" vertex="1">
+          <mxGeometry x="1195" y="92" width="65" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- Legend column 1 -->
+        <mxCell id="leg1" value="" style="rounded=1;fillColor=#FFCDD2;strokeColor=#E53935;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="118" width="18" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1t" value="Ingestion Agents" style="text;html=1;align=left;fontSize=10;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1222" y="115" width="100" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2" value="" style="rounded=1;fillColor=#B2EBF2;strokeColor=#00838F;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="136" width="18" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2t" value="RAG Query Agents" style="text;html=1;align=left;fontSize=10;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1222" y="133" width="110" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3" value="" style="rounded=1;fillColor=#CE93D8;strokeColor=#8E24AA;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="154" width="18" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3t" value="Orchestrators" style="text;html=1;align=left;fontSize=10;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1222" y="151" width="85" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4" value="" style="rounded=1;fillColor=#BBDEFB;strokeColor=#1E88E5;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="172" width="18" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4t" value="API / Bootstrap" style="text;html=1;align=left;fontSize=10;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1222" y="169" width="90" height="18" as="geometry" />
+        </mxCell>
+
+        <!-- Legend column 2 -->
+        <mxCell id="leg5" value="" style="endArrow=blockThin;endFill=1;strokeColor=#E53935;strokeWidth=2;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1380" y="124" as="sourcePoint" />
+            <mxPoint x="1430" y="124" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg5t" value="CSV Pipeline" style="text;html=1;align=left;fontSize=10;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1435" y="115" width="80" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leg6" value="" style="endArrow=blockThin;endFill=1;strokeColor=#00838F;strokeWidth=2;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1380" y="142" as="sourcePoint" />
+            <mxPoint x="1430" y="142" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg6t" value="RAG Query" style="text;html=1;align=left;fontSize=10;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1435" y="133" width="80" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leg7" value="" style="endArrow=blockThin;endFill=1;strokeColor=#1565C0;strokeWidth=2;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1380" y="160" as="sourcePoint" />
+            <mxPoint x="1430" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg7t" value="Azure SDK" style="text;html=1;align=left;fontSize=10;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1435" y="151" width="70" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leg8" value="" style="endArrow=blockThin;endFill=1;strokeColor=#999999;strokeWidth=1;dashed=1;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1380" y="178" as="sourcePoint" />
+            <mxPoint x="1430" y="178" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg8t" value="Partial / Planned" style="text;html=1;align=left;fontSize=10;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1435" y="169" width="100" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leg9" value="" style="rounded=1;fillColor=#1976D2;strokeColor=#0D47A1;" parent="1" vertex="1">
+          <mxGeometry x="1545" y="118" width="18" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="leg9t" value="Azure Services" style="text;html=1;align=left;fontSize=10;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1567" y="115" width="85" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leg10" value="" style="rounded=1;fillColor=#FFF9C4;strokeColor=#F9A825;" parent="1" vertex="1">
+          <mxGeometry x="1545" y="136" width="18" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="leg10t" value="Config / Models" style="text;html=1;align=left;fontSize=10;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1567" y="133" width="90" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leg11" value="" style="rounded=1;fillColor=#C8E6C9;strokeColor=#43A047;" parent="1" vertex="1">
+          <mxGeometry x="1545" y="154" width="18" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="leg11t" value="Client / Local" style="text;html=1;align=left;fontSize=10;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1567" y="151" width="80" height="18" as="geometry" />
+        </mxCell>
+
+        <!-- ============ PIPELINE ANNOTATION ============ -->
+        <mxCell id="pipe_label" value="&lt;font style=&quot;font-size:11px;&quot; color=&quot;#8E24AA&quot;&gt;&lt;b&gt;1. Parse CSV&lt;/b&gt;  →  &lt;b&gt;2. Extract Entities (SLM)&lt;/b&gt;  →  &lt;b&gt;3. Generate Embeddings&lt;/b&gt;  →  &lt;b&gt;4. Batch Index&lt;/b&gt;&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="200" y="505" width="650" height="25" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

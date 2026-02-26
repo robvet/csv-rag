@@ -1,0 +1,18 @@
+# Configuration
+pydantic>=2.0
+pydantic-settings>=2.0
+python-dotenv>=1.0
+
+# Azure SDKs
+azure-storage-blob>=12.19
+azure-search-documents>=11.4
+azure-identity>=1.15
+
+# AI / Embeddings
+openai>=1.0
+
+# Parsing
+pyyaml>=6.0
+
+# UI
+streamlit>=1.31.0

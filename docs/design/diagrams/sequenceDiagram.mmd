@@ -1,0 +1,55 @@
+sequenceDiagram
+    autonumber
+    actor Client
+    participant API as routes.py (FastAPI)
+    participant Orch as CsvOrchestrator
+    participant Parser as CsvParsingAgent
+    participant Tagger as TaggingAgent
+    participant Embedder as EmbeddingAgent
+    participant Indexer as IndexingAgent
+    participant SLM as Azure OpenAI (SLM)
+    participant AOAI as Azure OpenAI (Embeddings)
+    participant Search as Azure AI Search
+
+    Client->>API: POST /api/v1/ingest/csv (CSV payload)
+    API->>API: Validate Request & Initialize Agents
+    API->>Orch: run(csv_content)
+    Orch->>Parser: parse(csv_content)
+    
+    loop For each CSV Row
+        Parser-->>Orch: yield CsvRecord
+        
+        opt If text_to_extract exists
+            Orch->>Tagger: extract_entities(text_to_extract)
+            Tagger->>SLM: Prompt for entities/keywords
+            SLM-->>Tagger: Return entities
+            Tagger-->>Orch: Return tags list
+        end
+        
+        opt If text_to_embed exists
+            Orch->>Embedder: embed_text(text_to_embed)
+            Embedder->>AOAI: Generate embeddings
+            AOAI-->>Embedder: Return vector array
+            Embedder-->>Orch: Return embedding
+        end
+        
+        Orch->>Orch: Format index_document & add to batch
+        
+        opt If batch size >= 100
+            Orch->>Indexer: index_records(batch)
+            Indexer->>Search: Push batch to Search Index
+            Search-->>Indexer: Success
+            Indexer-->>Orch: Batch indexed
+            Orch->>Orch: Clear batch
+        end
+    end
+    
+    opt If remaining records in batch
+        Orch->>Indexer: index_records(batch)
+        Indexer->>Search: Push final batch
+        Search-->>Indexer: Success
+        Indexer-->>Orch: Batch indexed
+    end
+    
+    Orch-->>API: Return total_indexed count
+    API-->>Client: 200 OK (CsvIngestionResponse)
